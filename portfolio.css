@@ -69,3 +69,12 @@ p{margin:10px auto;max-width:420px}
 .skip-link:focus{top:8px}
 @media(max-width:480px){.site{width:calc(100% - 36px);padding-top:24px}.main-nav{gap:17px}.main-nav>a:not(.nav-seal){font-size:16px}.hero{padding-top:45px}.hero .handwritten-title{width:min(100%,270px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.video-section{padding:0 0 26px}
+.video-section h2{font:400 26px/1.2 "Chomsky",Georgia,serif;margin:0 auto 20px;color:#e0e0e0}
+.video-jump a{font:11px/1.6 var(--mono)}
+.video-work{width:min(100%,480px);margin:0 auto}
+.video-player{display:block;width:min(100%,270px);height:auto;aspect-ratio:9/16;object-fit:contain;background:#101010;margin:0 auto}
+.video-work h3{margin:12px auto 1px;font:400 17px/1.5 var(--serif)}
+.video-work .tiny-note{margin:3px auto 0}
+.video-work .video-notice{margin:0 auto 10px}
