@@ -1,4 +1,4 @@
-/* Step 3 — a small, centred personal website. No card chrome, no borders. */
+/* Ariel’s small, centred monochrome portfolio. */
 @font-face{
   font-family:"Chomsky";
   src:url("https://cdn.jsdelivr.net/gh/ctrlcctrlv/chomsky@master/dist/Chomsky.otf") format("opentype");
@@ -70,11 +70,35 @@ p{margin:10px auto;max-width:420px}
 @media(max-width:480px){.site{width:calc(100% - 36px);padding-top:24px}.main-nav{gap:17px}.main-nav>a:not(.nav-seal){font-size:16px}.hero{padding-top:45px}.hero .handwritten-title{width:min(100%,270px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
-.video-section{padding:0 0 26px}
-.video-section h2{font:400 26px/1.2 "Chomsky",Georgia,serif;margin:0 auto 20px;color:#e0e0e0}
-.video-jump a{font:11px/1.6 var(--mono)}
-.video-work{width:min(100%,480px);margin:0 auto}
-.video-player{display:block;width:min(100%,270px);height:auto;aspect-ratio:9/16;object-fit:contain;background:#101010;margin:0 auto}
-.video-work h3{margin:12px auto 1px;font:400 17px/1.5 var(--serif)}
-.video-work .tiny-note{margin:3px auto 0}
-.video-work .video-notice{margin:0 auto 10px}
+/* Grayscale desktop: small static ornaments and a window for the one file. */
+.site{width:min(calc(100% - 36px),680px)}
+.masthead{padding:0 0 13px;border-bottom:1px dotted #595959}
+.hero{padding:36px 0 28px}
+.site-stamp{font:10px/1.5 var(--mono);letter-spacing:.08em;color:#adadad;margin:13px auto 0}
+.site-stamp span{color:#939393;margin:0 4px}
+.front-room{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(22px,6vw,50px);width:min(100%,580px);align-items:center;margin:0 auto 33px}
+.front-room>section,.side-index>section{width:100%;min-width:0}
+.video-window{width:min(100%,244px);margin:0 auto;padding:3px 3px 5px;background:#222;border:1px solid #6a6a6a;box-shadow:3px 3px 0 #101010}
+.window-bar{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;align-items:center;min-height:27px;margin:0 0 4px;border:1px solid #595959;background:repeating-linear-gradient(0deg,#303030 0 1px,#232323 1px 3px)}
+.window-bar h2{width:fit-content;max-width:100%;margin:0 auto;padding:2px 9px;background:#242424;color:#ededed;font:11px/1.4 var(--mono)}
+.window-emblem{font:12px/1 Georgia,serif;color:#d0d0d0}
+.video-player{display:block;width:min(100%,224px);height:auto;aspect-ratio:9/16;object-fit:contain;margin:0 auto;background:#0c0c0c}
+.side-index{min-width:0;align-self:center}
+.side-index .music-section,.side-index .about-section{padding:14px 8px 19px}
+.side-index .about-section{border-top:1px dotted #595959;padding-bottom:8px}
+.side-index .handwritten-title{width:min(100%,128px);margin:0 auto 9px}
+.side-index .heritage-wordmark{font-size:22px;margin:13px auto 0}
+.archive-rule{width:min(100%,560px);display:flex;align-items:center;gap:13px;margin:0 auto 30px;color:#adadad;line-height:1}
+.archive-rule::before,.archive-rule::after{content:"";flex:1;border-top:1px dotted #595959}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px 20px;width:min(100%,570px);margin:0 auto}
+.work-card{width:100%;min-width:0;padding:10px 4px 1px;border-top:1px dotted #555}
+.work-card h3{overflow-wrap:anywhere}
+.project-actions{gap:5px 14px}
+.archive-tail{margin:23px auto 29px}
+.closing{padding:0}
+@media(max-width:520px){
+  .front-room{grid-template-columns:minmax(0,1fr);gap:21px;width:min(100%,350px);margin-bottom:25px}
+  .hero{padding:30px 0 25px}
+  .side-index .music-section{border-top:1px dotted #595959}
+  .work-grid{grid-template-columns:minmax(0,1fr);width:min(100%,390px);gap:16px}
+}
