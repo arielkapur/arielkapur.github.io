@@ -87,10 +87,94 @@ summary{cursor:pointer;margin:8px 0}
     { "name": "output", "weights": [[2, -2]], "bias": [0], "activation": "sigmoid" }
   ]
 }</pre>
+<p>Already have a trained PyTorch or Keras model? <button type="button" id="download-exporter">download Python exporter</button></p>
+<pre># In the Python session where your model is loaded:
+from ark_export import export_pytorch, export_keras
+export_pytorch(model)  # or export_keras(model) for Keras
+# Then upload ark-model.json above.</pre>
 <p><small>Limits: 64 inputs or neurons per layer, 12 layers, 2 MB per file. The diagram shows the first 12 neurons per layer; the inspector lists them all.</small></p>
 </details>
 </section>
 </main>
+<script type="text/plain" id="python-exporter">
+"""Export small sequential dense models as Ark JSON; run beside your loaded model."""
+import json
+from pathlib import Path
+
+_ACT = {"linear", "relu", "tanh", "sigmoid", "softmax"}
+
+
+def _save(layers, path, name):
+    if not 1 <= len(layers) <= 12:
+        raise ValueError("Ark supports 1–12 dense layers.")
+    width = len(layers[0]["weights"][0])
+    if not 1 <= width <= 64 or any(
+        not 1 <= len(layer["weights"]) <= 64 for layer in layers
+    ):
+        raise ValueError("Ark supports at most 64 inputs or neurons per layer.")
+    previous = width
+    for layer in layers:
+        if any(len(row) != previous for row in layer["weights"]):
+            raise ValueError("Model layers must form a single chain with matching widths.")
+        previous = len(layer["weights"])
+    result = {"name": name, "inputSize": width, "layers": layers}
+    Path(path).write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def export_pytorch(model, path="ark-model.json", name="pytorch model"):
+    """Export nn.Sequential with Linear plus optional activation after each Linear."""
+    from torch import nn
+
+    if not isinstance(model, nn.Sequential):
+        raise TypeError("Expected nn.Sequential, not a checkpoint or custom module.")
+    supported = {
+        nn.Identity: "linear", nn.ReLU: "relu", nn.Tanh: "tanh",
+        nn.Sigmoid: "sigmoid", nn.Softmax: "softmax",
+    }
+    layers = []
+    awaiting_activation = False
+    for module in model:
+        if type(module) is nn.Linear:
+            weights = module.weight.detach().cpu().tolist()
+            bias = module.bias.detach().cpu().tolist() if module.bias is not None else [0] * len(weights)
+            layers.append({"weights": weights, "bias": bias, "activation": "linear"})
+            awaiting_activation = True
+        elif type(module) in supported and awaiting_activation:
+            if type(module) is nn.Softmax and module.dim not in {-1, 1}:
+                raise ValueError("Softmax must operate on the features (dim=-1 or dim=1).")
+            layers[-1]["activation"] = supported[type(module)]
+            awaiting_activation = False
+        else:
+            raise ValueError(f"Unsupported or misplaced module: {type(module).__name__}")
+    _save(layers, path, name)
+
+
+def export_keras(model, path="ark-model.json", name="keras model"):
+    """Export a built keras.Sequential with only Dense layers."""
+    # TensorFlow's bundled Keras and standalone Keras both expose these types.
+    try:
+        import keras
+    except ImportError:
+        from tensorflow import keras
+
+    if not isinstance(model, keras.Sequential) or not model.built:
+        raise TypeError("Expected a built keras.Sequential.")
+    layers = []
+    for layer in model.layers:
+        if type(layer) is keras.layers.InputLayer:
+            continue
+        if type(layer) is not keras.layers.Dense:
+            raise ValueError(f"Unsupported layer: {type(layer).__name__}")
+        config = layer.get_config()
+        activation = config["activation"]
+        if not isinstance(activation, str) or activation not in _ACT:
+            raise ValueError(f"Unsupported activation in {layer.name}.")
+        params = layer.get_weights()
+        weights = params[0].T.tolist()
+        bias = params[1].tolist() if layer.use_bias else [0] * len(weights)
+        layers.append({"name": layer.name, "weights": weights, "bias": bias, "activation": activation})
+    _save(layers, path, name)
+</script>
 <script>
 "use strict";
 const byId=id=>document.getElementById(id);
@@ -274,11 +358,13 @@ ui.upload.addEventListener("change",async()=>{
     load(validate(raw),false);
   }catch(error){ui.status.textContent=error.message+" Current model unchanged.";}
 });
-ui.download.addEventListener("click",()=>{
-  const url=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)+"\n"],{type:"application/json"}));
-  const a=el("a");a.href=url;a.download=demoMode?"ark-xor.json":"ark-model.json";
+function saveFile(content,type,filename){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=el("a");a.href=url;a.download=filename;
   a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-});
+}
+ui.download.addEventListener("click",()=>saveFile(JSON.stringify(model,null,2)+"\n","application/json",demoMode?"ark-xor.json":"ark-model.json"));
+byId("download-exporter").addEventListener("click",()=>saveFile(byId("python-exporter").textContent.trimStart(),"text/plain","ark_export.py"));
 load(xor,true);
 </script>
 </body>
