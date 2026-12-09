@@ -102,3 +102,20 @@ p{margin:10px auto;max-width:420px}
   .side-index .music-section{border-top:1px dotted #595959}
   .work-grid{grid-template-columns:minmax(0,1fr);width:min(100%,390px);gap:16px}
 }
+
+/* Two file windows: portrait on the left, widescreen on the right. */
+.front-room{grid-template-areas:"portrait widescreen" "portrait links";grid-template-columns:minmax(0,244px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px 24px;align-items:start;width:min(100%,680px)}
+#video{grid-area:portrait}
+#freedom{grid-area:widescreen}
+.side-index{grid-area:links;align-self:start}
+.video-section-wide .video-window{width:100%}
+.video-section-wide .video-player{width:100%;aspect-ratio:16/9}
+@media(min-width:641px){
+  .side-index{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);align-items:start}
+  .side-index .music-section,.side-index .about-section{padding-top:9px}
+  .side-index .about-section{border-top:0;border-left:1px dotted #595959}
+  .side-index .handwritten-title{width:min(100%,112px)}
+}
+@media(max-width:520px){
+  .front-room{grid-template-areas:"portrait" "widescreen" "links";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:21px;width:min(100%,400px)}
+}
