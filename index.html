@@ -4,34 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
-  <meta name="description" content="Music and music videos by Ariel Kapur.">
+  <meta name="description" content="Fabric, an experimental computational environment for exploring the geometry of space, by Ariel Kapur.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ariel Kapur — Music">
-  <meta property="og:description" content="Music and music videos by Ariel Kapur.">
+  <meta property="og:title" content="Ariel Kapur — Fabric">
+  <meta property="og:description" content="Fabric, an experimental computational environment for exploring the geometry of space, by Ariel Kapur.">
   <meta property="og:url" content="https://arielkapur.github.io/">
   <link rel="canonical" href="https://arielkapur.github.io/">
-  <title>ariel kapur — music</title>
+  <title>ariel kapur — fabric</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/portfolio.css?v=6">
   <link rel="icon" href="/portfolio-icon.svg" type="image/svg+xml">
 
+  <style>
+    .site{width:min(calc(100% - 36px),760px)}
+    .fabric-feature{padding:42px 0 36px;text-align:left;width:min(100%,680px)}
+    .fabric-eyebrow,.fabric-state,.fabric-figure-caption{font:10px/1.65 var(--mono);color:var(--muted);letter-spacing:.04em}
+    .fabric-feature h1{font:400 clamp(54px,11vw,94px)/1 var(--serif);margin:10px 0 6px;color:var(--ink);letter-spacing:-.06em}
+    .fabric-feature .hero-subtitle{font:italic 17px/1.6 var(--serif);margin:0 0 20px;max-width:none}
+    .fabric-visual{border:1px solid #646464;background:#101010;margin:16px 0 27px;padding:4px}
+    .fabric-visual svg{width:100%;height:auto;display:block}
+    .fabric-figure-caption{display:block;padding:4px 7px;text-align:right}
+    .fabric-research{width:min(100%,640px)}
+    .fabric-research h2{font:400 24px/1.2 var(--serif);margin:28px 0 8px;color:#ededed}
+    .fabric-research p{font:15px/1.8 var(--serif);max-width:none;margin:8px 0 15px}
+    .fabric-research .fabric-state{display:flex;justify-content:space-between;gap:16px;border:1px solid #595959;padding:12px 14px;font:11px/1.5 var(--mono);max-width:420px}
+    .fabric-research .project-actions{justify-content:flex-start;margin-top:22px}
+    .art-intro{border-top:1px dotted #595959;padding:25px 0 18px;margin:12px auto 0}
+    .art-intro h2{font:400 26px/1.2 var(--serif);margin:0}
+    .art-intro p{font:11px/1.6 var(--mono);color:var(--muted)}
+    @media(max-width:480px){.fabric-feature{padding:30px 0 22px}.fabric-research p{font-size:14px}.fabric-visual{margin-bottom:20px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
   <div class="site">
     <header id="top" class="masthead">
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#music">music</a>
+        <a href="#fabric">fabric</a>
+        <a href="#art-archive">art</a>
         <a class="nav-seal" href="#top" aria-label="Back to top">✧</a>
         <a href="#about">about</a>
       </nav>
     </header>
     <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" class="handwritten-title"><span class="sr-only">my digital home</span><svg class="script-heading" viewBox="-3 -73 501 106" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M8 -16 8 -15C16 -23 27 -34 30 -34C30 -34 30 -33 30 -33C30 -33 30 -32 29 -32C25 -28 23 -24 19 -21L0 0H7L23 -15C28 -20 42 -34 47 -34C47 -34 48 -33 48 -33C48 -33 40 -24 35 -18L19 0H25L40 -15C47 -23 60 -34 64 -34C64 -33 64 -33 64 -33C64 -33 62 -30 60 -28L45 -12C42 -9 41 -6 41 -1C41 -1 42 0 42 0C47 0 57 -8 64 -15L63 -16C56 -9 46 -1 43 -1C43 -1 43 -1 43 -1C43 -2 44 -4 46 -5L61 -21C63 -24 66 -28 66 -33C66 -34 65 -35 64 -35C59 -35 48 -25 42 -18C45 -22 49 -29 49 -33C49 -34 48 -35 47 -35C42 -35 30 -24 23 -17C27 -21 32 -26 32 -32C32 -34 32 -35 31 -35C26 -35 15 -24 8 -16ZM68 8C64 13 59 19 54 24C51 26 48 27 46 27C45 27 45 27 45 26C45 21 57 14 68 8ZM70 5C58 12 43 19 43 26C43 27 45 28 46 28C55 28 70 13 81 1C89 -4 96 -9 103 -15L103 -16C96 -11 90 -6 83 -2L112 -34H105L89 -18C85 -14 68 -1 66 -1C65 -1 65 -1 65 -2C65 -3 68 -6 70 -9L83 -21C87 -25 89 -27 89 -32C89 -34 88 -35 87 -35C82 -35 71 -24 63 -16L64 -15C72 -23 84 -34 87 -34C87 -34 87 -33 87 -33C87 -33 86 -32 86 -31L68 -15C65 -11 63 -8 63 -4C63 -2 64 0 65 0C67 0 72 -3 77 -7C81 -10 85 -14 89 -16ZM158 -23 147 -11C144 -8 135 -1 131 -1C131 -1 130 -2 130 -2C130 -4 142 -19 151 -28C155 -32 159 -34 160 -34C161 -34 162 -33 162 -32C162 -29 159 -25 158 -23ZM162 -29C162 -29 163 -30 163 -32C163 -33 162 -35 160 -35C157 -35 129 -22 129 -5C129 -3 129 0 131 0C136 0 142 -5 146 -9C145 -7 144 -4 144 -2C144 -1 144 0 146 0C149 0 159 -7 167 -15L166 -16C158 -8 149 -1 146 -1C145 -1 145 -1 145 -2C145 -2 147 -4 148 -5L196 -62H191ZM188 -34C181 -29 173 -22 166 -16L167 -15C172 -20 179 -25 183 -29L167 -11C165 -9 163 -5 163 -2C163 -1 163 0 165 0C168 0 180 -7 188 -15L187 -16C179 -8 168 -1 165 -1C165 -1 164 -1 164 -1C164 -2 166 -4 168 -5L195 -34ZM201 -43C204 -43 206 -47 206 -48C206 -50 205 -51 204 -51C201 -51 199 -47 199 -46C199 -44 199 -43 201 -43ZM220 -34 217 -30C217 -30 218 -32 218 -32C218 -34 216 -35 215 -35C209 -35 197 -27 188 -18C185 -14 183 -9 183 -4C183 -2 183 1 186 1C189 1 193 -2 197 -5L188 6C177 12 161 20 161 27C161 28 162 30 163 30C174 30 189 11 197 3C205 -2 213 -8 222 -15L221 -16C213 -10 206 -4 199 0L228 -34ZM186 8C180 16 170 29 164 29C163 29 162 28 162 27C162 22 178 13 186 8ZM201 -10C199 -8 190 -1 186 -1C185 -1 185 -1 185 -1C185 -5 196 -19 205 -27C209 -31 213 -34 215 -34C216 -34 216 -33 216 -32C216 -30 215 -28 215 -27ZM242 -34C236 -29 227 -22 221 -16L222 -15C226 -20 233 -25 238 -29L222 -11C220 -9 217 -5 217 -2C217 -1 218 0 219 0C223 0 234 -7 242 -15L241 -16C234 -8 222 -1 219 -1C219 -1 219 -1 219 -1C219 -2 221 -4 222 -5L249 -34ZM255 -43C258 -43 260 -47 260 -48C260 -50 259 -51 258 -51C255 -51 253 -47 253 -46C253 -44 254 -43 255 -43ZM266 -41C265 -41 265 -40 265 -40C265 -39 265 -39 265 -39H268L263 -34C256 -29 248 -22 241 -16L242 -15C247 -20 254 -25 258 -29L242 -11C240 -9 238 -5 238 -2C238 -1 238 0 240 0C243 0 255 -7 262 -15L262 -16C254 -8 242 -1 240 -1C239 -1 239 -1 239 -1C239 -2 241 -4 242 -5L274 -39H279C280 -39 280 -40 280 -40C280 -40 280 -41 280 -41H276L285 -50H279L270 -41ZM288 -23 276 -11C273 -8 264 -1 260 -1C260 -1 259 -2 259 -2C259 -6 272 -20 281 -28C285 -31 289 -34 291 -34C292 -34 292 -33 292 -32C292 -29 290 -25 288 -23ZM292 -28C293 -29 293 -30 293 -32C293 -33 292 -35 291 -35C288 -35 258 -22 258 -5C258 -3 258 0 260 0C264 0 270 -4 274 -7C273 -6 273 -4 273 -2C273 -1 273 0 274 0C278 0 290 -7 297 -15L297 -16C289 -8 277 -1 274 -1C274 -1 274 -1 274 -1C274 -2 276 -4 277 -5L304 -34H298ZM322 -34C336 -45 355 -58 355 -67C355 -68 354 -70 353 -70C347 -70 338 -60 329 -49C324 -42 318 -36 314 -31L312 -29C307 -25 301 -21 297 -16L297 -15C303 -21 305 -22 309 -25L298 -13C296 -9 295 -5 295 -2C295 -1 295 0 296 0C300 0 311 -8 318 -15L317 -16C310 -9 300 -1 297 -1C296 -1 296 -1 296 -1C296 -2 298 -4 299 -5ZM324 -38C334 -49 347 -68 353 -68C353 -68 354 -68 354 -67C354 -63 349 -57 343 -52C337 -47 330 -42 324 -38ZM347 -16 348 -15C351 -19 357 -23 361 -26L337 0H344L359 -15C366 -22 379 -34 383 -34C383 -33 383 -33 383 -33C383 -33 381 -30 379 -28L364 -12C361 -9 360 -6 360 -1C360 -1 361 0 362 0C366 0 376 -8 383 -15L383 -16C375 -9 365 -1 362 -1C362 -1 362 -1 362 -1C362 -2 363 -4 365 -5L380 -21C382 -24 385 -28 385 -33C385 -34 384 -35 383 -35C378 -35 363 -20 356 -13L372 -32C390 -44 408 -59 408 -66C408 -67 408 -70 406 -70C401 -70 381 -49 365 -31L364 -30C359 -27 352 -20 347 -16ZM374 -35C391 -55 402 -68 406 -68C407 -68 407 -68 407 -66C407 -60 392 -47 374 -35ZM400 -11C393 -5 386 -1 382 -1C381 -1 381 -2 381 -2C381 -6 390 -18 398 -26C403 -30 408 -34 410 -34C411 -34 412 -33 412 -32C412 -31 411 -29 411 -28C407 -25 399 -18 399 -12C399 -12 400 -11 400 -11ZM400 -10C401 -10 402 -10 402 -10C405 -10 410 -13 412 -15L411 -16C409 -14 405 -11 402 -11C402 -11 401 -11 401 -11C408 -18 413 -26 413 -32C413 -34 412 -35 410 -35C408 -35 402 -32 395 -28C387 -23 379 -15 379 -5C379 -2 380 0 382 0C387 0 394 -4 400 -10ZM411 -16 412 -15C419 -23 430 -34 433 -34C434 -34 434 -33 434 -33C434 -33 433 -32 432 -32C429 -28 426 -24 422 -21L404 0H410L426 -15C431 -20 446 -34 450 -34C451 -34 451 -33 451 -33C451 -33 443 -24 438 -18L422 0H429L443 -15C450 -23 464 -34 467 -34C467 -33 468 -33 468 -33C468 -33 465 -30 464 -28L449 -12C446 -9 444 -6 444 -1C444 -1 445 0 446 0C450 0 460 -8 468 -15L467 -16C460 -9 449 -1 446 -1C446 -1 446 -1 446 -1C446 -2 448 -4 449 -5L464 -21C467 -24 469 -28 469 -33C469 -34 469 -35 468 -35C462 -35 452 -25 445 -18C448 -22 452 -29 452 -33C452 -34 452 -35 451 -35C445 -35 433 -24 426 -17C430 -21 435 -26 435 -32C435 -34 435 -35 434 -35C429 -35 418 -24 411 -16ZM490 -16C483 -10 472 -1 466 -1C465 -1 464 -1 464 -2C464 -4 467 -9 471 -13C486 -17 495 -24 495 -32C495 -34 494 -35 493 -35C491 -35 485 -32 479 -28C471 -22 463 -14 463 -5C463 -3 463 0 466 0C473 0 484 -9 491 -15ZM472 -15C476 -20 481 -26 486 -30C489 -32 491 -34 493 -34C494 -34 495 -33 495 -32C495 -30 491 -25 485 -20C481 -18 477 -16 472 -15Z"/></svg></h1>
-        <p class="site-stamp"><span aria-hidden="true">✶</span> always under construction <span aria-hidden="true">✶</span></p>
+      <section id="fabric" class="fabric-feature" aria-labelledby="fabric-title">
+        <p class="fabric-eyebrow">computational research · experimental software</p>
+        <h1 id="fabric-title">fabric</h1>
+        <p class="hero-subtitle">an environment for exploring the geometry of space</p>
+        <div class="fabric-visual" role="img" aria-label="Schematic of an orthogonal three-dimensional lattice, shown in perspective">
+          <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="600" height="300" fill="#101010"/><path d="M300 130L468 190 M300 130L300 6 M300 130L132 190 M258 145L426 205 M258 145L258 21 M300 99L132 159 M216 160L384 220 M216 160L216 36 M300 68L132 128 M174 175L342 235 M174 175L174 51 M300 37L132 97 M132 190L300 250 M132 190L132 66 M300 6L132 66 M300 99L468 159 M342 145L342 21 M342 145L174 205 M258 114L426 174 M300 160L300 36 M342 114L174 174 M216 129L384 189 M258 175L258 51 M342 83L174 143 M174 144L342 204 M216 190L216 66 M342 52L174 112 M132 159L300 219 M174 205L174 81 M342 21L174 81 M300 68L468 128 M384 160L384 36 M384 160L216 220 M258 83L426 143 M342 175L342 51 M384 129L216 189 M216 98L384 158 M300 190L300 66 M384 98L216 158 M174 113L342 173 M258 205L258 81 M384 67L216 127 M132 128L300 188 M216 220L216 96 M384 36L216 96 M300 37L468 97 M426 175L426 51 M426 175L258 235 M258 52L426 112 M384 190L384 66 M426 144L258 204 M216 67L384 127 M342 205L342 81 M426 113L258 173 M174 82L342 142 M300 220L300 96 M426 82L258 142 M132 97L300 157 M258 235L258 111 M426 51L258 111 M300 6L468 66 M468 190L468 66 M468 190L300 250 M258 21L426 81 M426 205L426 81 M468 159L300 219 M216 36L384 96 M384 220L384 96 M468 128L300 188 M174 51L342 111 M342 235L342 111 M468 97L300 157 M132 66L300 126 M300 250L300 126 M468 66L300 126" fill="none" stroke="#d3d3d3" stroke-width=".85" opacity=".7"/></svg>
+          <span class="fabric-figure-caption">schematic · spatial lattice</span>
+        </div>
+        <div class="fabric-research">
+          <h2>the question</h2>
+          <p>Can gravity be represented as a fifth coordinate, alongside three spatial dimensions and time? Fabric is my attempt to develop a computational environment in which that idea can be defined, explored and tested.</p>
+          <p>My approach begins with a minimal, observable structure rather than a complex formalism. The aim is to build from simple rules and discover what emerges, then test any proposed dynamics against the established predictions of general relativity.</p>
+          <h2>the current simulation</h2>
+          <p>The first implementation is a native macOS experiment written in Objective-C++ and Metal. A repeating three-dimensional lattice, controllable spacing and distance falloff produce an unexpectedly textile-like structure. The measurements are currently arbitrary units.</p>
+          <p class="fabric-state">fabric state <span>0 · 512 · 512 · 4</span></p>
+          <h2>next steps</h2>
+          <p>Define the hypothesised extra coordinate and its evolution, establish explicit equations and numerical tests, and compare measurable predictions. The present visualisation is a starting point, not evidence that gravity is an additional dimension.</p>
+          <p class="project-actions"><span class="project-link fabric-release-status">source release in preparation</span></p>
+        </div>
+      </section>
+      <section id="art-archive" class="art-intro" aria-labelledby="art-title">
+        <h2 id="art-title">art archive</h2>
+        <p>music and visual experiments, kept here for another time.</p>
       </section>
       <div class="front-room">
         <section id="video" class="video-section" aria-labelledby="flaww-title">
